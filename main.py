@@ -24,3 +24,5 @@ app.include_router(dashboardRoutes,prefix="/Dashboard",tags=["Dashboard"])
 @app.get("/")
 def test():
     return ("server is up and running")
+
+#this is a test to see if commit works
