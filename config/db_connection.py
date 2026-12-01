@@ -15,3 +15,5 @@ database=client["Shop_Management"]
 category_collection= database["Categories"]
 product_collection=database["Products"]
 sales_collection=database["Sales"]
+admin_collection=database["Signup/Login"]
+admin_collection.create_index("admin_email", unique=True)

@@ -262,6 +262,22 @@ trio = ["trio (>=0.34)"]
 wmi = ["wmi (>=1.5.1) ; sys_platform == \"win32\""]
 
 [[package]]
+name = "email-validator"
+version = "2.4.0"
+description = "A robust email address syntax and deliverability validation library."
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "email_validator-2.4.0-py3-none-any.whl", hash = "sha256:4454e41c4e1c6b6caee34a1dc71d5e736791562be8fd179b02e298f796522684"},
+    {file = "email_validator-2.4.0.tar.gz", hash = "sha256:be487bc50bc3bd832a98515a55a15649d9bec06d954fa178663190714b6c4ee1"},
+]
+
+[package.dependencies]
+dnspython = ">=2.0.0"
+idna = ">=2.0.0"
+
+[[package]]
 name = "fastapi"
 version = "0.165.0"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
@@ -713,4 +729,4 @@ standard = ["httptools (>=0.8.0)", "python-dotenv (>=0.13)", "pyyaml (>=5.1)", "
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "d2c88b5a22912dd0d388639eaf911ddcf71dfb202e809d1a382cf7cc25025fb9"
+content-hash = "b8e2c43aebf42c9aa46278e1a148e4e782ce46d14ee27dad1910c6f2633bf8da"
