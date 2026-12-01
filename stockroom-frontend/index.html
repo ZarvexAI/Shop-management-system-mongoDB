@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111713" />
+  <title>Stockroom — ShopKeeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-art">
+      <div class="art-top"><span class="brand-mark">S</span><span>STOCKROOM / SHOPKEEPER</span></div>
+      <div class="art-copy">
+        <p class="eyebrow">A clearer view of your business</p>
+        <h1>Know your<br><em>stock.</em><br>Own your day.</h1>
+        <p class="art-sub">The calm, considered workspace for keeping every part of your shop in order.</p>
+      </div>
+      <div class="art-bottom"><span>INVENTORY · SALES · INSIGHT</span><span>01 — 03</span></div>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-form-wrap">
+        <div class="mobile-brand"><span class="brand-mark">S</span> STOCKROOM</div>
+        <p class="eyebrow" id="auth-kicker">WELCOME BACK</p>
+        <h2 id="auth-title">Sign in to your<br>workspace.</h2>
+        <p class="muted" id="auth-description">Your shop, in good order.</p>
+        <form id="auth-form">
+          <div class="field" id="name-field" hidden>
+            <label for="auth-name">YOUR NAME</label>
+            <input id="auth-name" name="name" autocomplete="name" placeholder="e.g. Alex Morgan">
+          </div>
+          <div class="field">
+            <label for="auth-email">EMAIL ADDRESS</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@yourshop.com" required>
+          </div>
+          <div class="field">
+            <label for="auth-password">PASSWORD</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+          </div>
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Sign in <span>↗</span></button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-copy">New to Stockroom?</span> <button id="auth-switch" class="text-button">Create an account</button></p>
+        <p class="auth-footnote">Your workspace is connected to your ShopKeeper API.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">S</span><div><strong>stockroom</strong><small>SHOPKEEPER</small></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">◫</span> Overview <span class="nav-key">01</span></button>
+        <button class="nav-item" data-page="products"><span class="nav-icon">▤</span> Products <span class="nav-key">02</span></button>
+        <button class="nav-item" data-page="categories"><span class="nav-icon">▦</span> Categories <span class="nav-key">03</span></button>
+        <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span> Sales <span class="nav-key">04</span></button>
+        <button class="nav-item" data-page="billing"><span class="nav-icon">＋</span> New sale <span class="nav-key">05</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="live-dot"></span><div><strong>Workspace live</strong><small>API connection ready</small></div></div>
+        <button class="profile-button" id="logout-button"><span class="avatar" id="profile-avatar">A</span><span class="profile-meta"><strong id="profile-name">Admin</strong><small>Administrator</small></span><span class="logout-icon">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>SHOPKEEPER</span><b>/</b><strong id="page-crumb">OVERVIEW</strong></div>
+        <div class="top-actions">
+          <span class="date-chip" id="today-label"></span>
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open menu">☰</button>
+          <button class="button button-dark top-create" data-go="billing">＋ New sale</button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h1>Good day<span class="heading-period">.</span></h1><p class="muted">Here’s what’s happening in your shop today.</p></div>
+            <button class="button button-outline" id="refresh-dashboard">↻ <span>Refresh data</span></button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card stat-primary"><div class="stat-top"><span>SALES REVENUE</span><span class="stat-symbol">↗</span></div><div class="stat-value" id="stat-revenue">—</div><div class="stat-foot"><span class="stat-indicator">●</span> All recorded sales</div><div class="stat-watermark">01</div></article>
+            <article class="stat-card"><div class="stat-top"><span>ORDERS PROCESSED</span><span class="stat-symbol">↗</span></div><div class="stat-value" id="stat-orders">—</div><div class="stat-foot">Total sales records</div><div class="stat-watermark">02</div></article>
+            <article class="stat-card"><div class="stat-top"><span>ACTIVE PRODUCTS</span><span class="stat-symbol">▤</span></div><div class="stat-value" id="stat-products">—</div><div class="stat-foot">Across your inventory</div><div class="stat-watermark">03</div></article>
+            <article class="stat-card stat-warning"><div class="stat-top"><span>LOW STOCK ITEMS</span><span class="stat-symbol">!</span></div><div class="stat-value" id="stat-lowstock">—</div><div class="stat-foot">Need a little attention</div><div class="stat-watermark">04</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">PERFORMANCE</p><h3>Sales overview</h3></div><span class="panel-note">Recent activity</span></div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> Revenue</span><span class="chart-unit">LOCAL CURRENCY</span></div>
+              <div class="chart-wrap"><canvas id="sales-chart" aria-label="Sales overview chart"></canvas><div id="chart-empty" class="chart-empty" hidden>No sales data to chart yet.</div></div>
+            </article>
+            <article class="panel stock-panel">
+              <div class="panel-heading"><div><p class="eyebrow">INVENTORY HEALTH</p><h3>Stock watch</h3></div><span class="panel-note">Live count</span></div>
+              <div class="stock-total"><strong id="stock-total">—</strong><span>units in inventory</span></div>
+              <div class="stock-bar"><span id="stock-bar-low"></span><span id="stock-bar-healthy"></span></div>
+              <div class="stock-legend"><div><i class="legend-dot warning-dot"></i><span>Low stock</span><strong id="stock-low-count">—</strong></div><div><i class="legend-dot green-dot"></i><span>Healthy</span><strong id="stock-healthy-count">—</strong></div></div>
+              <button class="panel-link" data-go="products">Review inventory <span>↗</span></button>
+            </article>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel table-panel">
+              <div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent sales</h3></div><button class="panel-link" data-go="sales">All sales ↗</button></div>
+              <div class="table-scroll"><table><thead><tr><th>SALE / CUSTOMER</th><th>ITEMS</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recent-sales-body"><tr><td colspan="4" class="empty-cell">Loading sales…</td></tr></tbody></table></div>
+            </article>
+            <article class="panel attention-panel">
+              <div class="panel-heading"><div><p class="eyebrow">NEEDS ATTENTION</p><h3>Low stock</h3></div><span class="alert-count" id="low-stock-badge">0</span></div>
+              <div id="low-stock-list" class="low-stock-list"><p class="empty-copy">Checking inventory…</p></div>
+              <button class="panel-link" data-go="products">Manage products <span>↗</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-products">
+          <div class="page-heading"><div><p class="eyebrow">INVENTORY / CATALOGUE</p><h1>Products<span class="heading-period">.</span></h1><p class="muted">Every item, quantity and price in one place.</p></div><button class="button button-primary" id="add-product">＋ Add product</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="product-search" placeholder="Search products by name…" /></div><select id="product-filter"><option value="all">All products</option><option value="low">Low stock only</option></select><button class="button button-outline" id="reload-products">↻ Refresh</button></div>
+          <div class="panel data-panel"><div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>IN STOCK</th><th>STATUS</th><th></th></tr></thead><tbody id="products-body"><tr><td colspan="6" class="empty-cell">Loading products…</td></tr></tbody></table></div><div class="table-footer" id="products-count">—</div></div>
+        </section>
+
+        <section class="page" id="page-categories">
+          <div class="page-heading"><div><p class="eyebrow">INVENTORY / ORGANISATION</p><h1>Categories<span class="heading-period">.</span></h1><p class="muted">Keep your catalogue organised and easy to navigate.</p></div><button class="button button-primary" id="add-category">＋ Add category</button></div>
+          <div class="category-grid" id="categories-grid"><div class="panel category-card"><p class="empty-copy">Loading categories…</p></div></div>
+        </section>
+
+        <section class="page" id="page-sales">
+          <div class="page-heading"><div><p class="eyebrow">REVENUE / TRANSACTIONS</p><h1>Sales history<span class="heading-period">.</span></h1><p class="muted">A complete record of your shop’s transactions.</p></div><button class="button button-primary" data-go="billing">＋ New sale</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="sales-search" placeholder="Search by customer name…" /></div><button class="button button-outline" id="reload-sales">↻ Refresh</button></div>
+          <div class="panel data-panel"><div class="table-scroll"><table><thead><tr><th>REFERENCE</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>TOTAL</th><th></th></tr></thead><tbody id="sales-body"><tr><td colspan="6" class="empty-cell">Loading sales…</td></tr></tbody></table></div><div class="table-footer" id="sales-count">—</div></div>
+        </section>
+
+        <section class="page" id="page-billing">
+          <div class="page-heading"><div><p class="eyebrow">POINT OF SALE / CHECKOUT</p><h1>New sale<span class="heading-period">.</span></h1><p class="muted">Build an order and record the transaction.</p></div><span class="draft-label"><i></i> NEW TRANSACTION</span></div>
+          <div class="billing-layout">
+            <div class="panel bill-products"><div class="panel-heading"><div><p class="eyebrow">AVAILABLE INVENTORY</p><h3>Add items</h3></div></div><div class="search-box bill-search"><span>⌕</span><input id="bill-search" placeholder="Find a product…" /></div><div id="bill-product-list" class="bill-product-list"><p class="empty-copy">Loading products…</p></div></div>
+            <div class="panel cart-panel"><div class="panel-heading"><div><p class="eyebrow">CURRENT ORDER</p><h3>Order details</h3></div><button class="text-button" id="clear-cart">Clear</button></div><div class="field customer-field"><label for="customer-name">CUSTOMER NAME <span class="optional">OPTIONAL</span></label><input id="customer-name" placeholder="Walk-in customer" /></div><div id="cart-items" class="cart-items"><div class="cart-empty">Your order is empty.<br><span>Add products to get started.</span></div></div><div class="cart-summary"><div><span>Items</span><strong id="cart-quantity">0</strong></div><div class="cart-total"><span>Order total</span><strong id="cart-total">Rs 0</strong></div><button class="button button-primary checkout-button" id="complete-sale" disabled>Complete sale <span>↗</span></button><p class="checkout-note">Stock quantities update through your sales API.</p></div></div>
+          </div>
+        </section>
+      </div>
+      <footer class="footer"><span>STOCKROOM <b>·</b> SHOPKEEPER</span><span>MADE FOR THE EVERYDAY WORK OF RUNNING A SHOP</span></footer>
+    </main>
+  </div>
+
+  <dialog id="entity-dialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">×</button></form>
+    <div id="modal-content"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
