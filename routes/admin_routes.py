@@ -36,3 +36,29 @@ def AdminSignup(admin_data:Schema_Signup):
             "data":[],
             "message":str(e)
         }
+
+
+@adminRoutes.post("/Login")
+def AdminLogin(login_data:Schema_Login):
+    try:
+        req_admin= admin_collection.find_one({"admin_email":login_data.admin_email})
+        if not req_admin:
+            return{
+                "status":"error",
+                "message":"Email not found please register first"}
+        
+        verify= Password_verification(login_data.admin_password,req_admin["admin_password"])
+        if not verify:
+            return{"message":"password incorrect"}
+
+        return{
+            "status":"success",
+            "message":"Login success"
+        }
+
+    except Exception as e:
+        {
+        "status": "error",
+        "data":[],
+        "message": str(e)
+        }
