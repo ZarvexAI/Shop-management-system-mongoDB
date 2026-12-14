@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>ShopKeeper — Store Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section id="authView" class="auth-shell">
+    <div class="auth-art glass-panel">
+      <div class="brand"><span class="brand-mark">S</span><span>shopkeeper<span class="brand-dot">.</span></span></div>
+      <div class="auth-art-copy">
+        <span class="eyebrow">STORE OPERATIONS, REFINED</span>
+        <h1>Everything in<br>your store.<br><span>In control.</span></h1>
+        <p>A calmer way to manage inventory, sales and the everyday details that keep your business moving.</p>
+      </div>
+      <div class="auth-orbit"><div class="orbit-core">S</div><span class="orbit-chip chip-a">Inventory</span><span class="orbit-chip chip-b">Sales</span><span class="orbit-chip chip-c">Insights</span></div>
+      <div class="auth-foot"><span class="status-dot"></span> Your business, at a glance</div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="mobile-brand brand"><span class="brand-mark">S</span><span>shopkeeper<span class="brand-dot">.</span></span></div>
+      <div class="auth-heading"><span class="eyebrow">WELCOME TO SHOPKEEPER</span><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to continue to your workspace.</p></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input name="admin_email" type="email" placeholder="you@yourstore.com" autocomplete="email" required></label>
+        <label>Password<input name="admin_password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <label>Owner name<input name="admin_name" type="text" placeholder="Your name" autocomplete="name" required></label>
+        <label>Email address<input name="admin_email" type="email" placeholder="you@yourstore.com" autocomplete="email" required></label>
+        <label>Password<input name="admin_password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></label>
+        <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New to ShopKeeper? <button type="button" id="showSignup">Create an account</button></p>
+      <p class="auth-note">Secure owner access · Store management workspace</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar glass-panel" id="sidebar">
+      <div class="brand sidebar-brand"><span class="brand-mark">S</span><span>shopkeeper<span class="brand-dot">.</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span>Dashboard</button>
+        <button class="nav-link" data-page="products"><span class="nav-icon">▦</span>Products</button>
+        <button class="nav-link" data-page="categories"><span class="nav-icon">◈</span>Categories</button>
+        <button class="nav-link" data-page="sales"><span class="nav-icon">↗</span>Sales</button>
+        <button class="nav-link" data-page="billing"><span class="nav-icon">▤</span>New bill</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span class="help-icon">✦</span><div><b>Stay on top of it</b><small>Your store, one clear view.</small></div></div>
+        <button class="profile-button" id="logoutBtn"><span class="avatar" id="avatarInitial">O</span><span class="profile-copy"><b id="profileName">Store owner</b><small>Administrator</small></span><span class="logout-icon">↪</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="breadcrumbPage">Dashboard</b></div>
+        <div class="topbar-actions"><span class="live-indicator"><span class="status-dot"></span> Store overview</span><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button><button class="top-add btn btn-primary" data-go="billing">＋ New sale</button></div>
+      </header>
+      <div class="page-content">
+        <section id="page-dashboard" class="page active">
+          <div class="page-heading"><div><span class="eyebrow">YOUR BUSINESS AT A GLANCE</span><h1>Good to see you<span class="heading-period">.</span></h1><p>Here's what's happening with your store today.</p></div><button class="btn btn-secondary" id="dashboardRefresh">↻ <span>Refresh overview</span></button></div>
+          <div class="stats-grid">
+            <article class="stat-card glass-panel"><div class="stat-top"><span>Total products</span><span class="stat-icon cyan">▦</span></div><strong id="statProducts">—</strong><small>Products in your catalogue</small><div class="stat-line cyan-line"></div></article>
+            <article class="stat-card glass-panel"><div class="stat-top"><span>Inventory value</span><span class="stat-icon violet">◈</span></div><strong id="statValue">—</strong><small>Current stock × product price</small><div class="stat-line violet-line"></div></article>
+            <article class="stat-card glass-panel"><div class="stat-top"><span>Low stock items</span><span class="stat-icon amber">!</span></div><strong id="statLow">—</strong><small>Items that need attention</small><div class="stat-line amber-line"></div></article>
+            <article class="stat-card glass-panel"><div class="stat-top"><span>Today's revenue</span><span class="stat-icon green">↗</span></div><strong id="statRevenue">—</strong><small><span id="statSales">—</span> sales today</small><div class="stat-line green-line"></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel glass-panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">INVENTORY HEALTH</span><h3>Stock overview</h3></div><span class="panel-tag">Current levels</span></div><div id="stockChart" class="stock-chart"><div class="empty-state">Loading inventory overview…</div></div><div class="chart-legend"><span><i class="legend-dot dot-cyan"></i>Healthy stock</span><span><i class="legend-dot dot-amber"></i>Low stock</span></div></article>
+            <article class="panel glass-panel"><div class="panel-heading"><div><span class="eyebrow">NEEDS ATTENTION</span><h3>Low stock items</h3></div><button class="text-action" data-go="products">View all →</button></div><div id="lowStockList" class="compact-list"><div class="empty-state">Loading items…</div></div></article>
+          </div>
+          <article class="panel glass-panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h3>Recent sales</h3></div><button class="text-action" data-go="sales">All sales →</button></div><div class="table-wrap"><table><thead><tr><th>Sale</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentSalesBody"><tr><td colspan="5" class="empty-cell">Loading recent sales…</td></tr></tbody></table></div></article>
+        </section>
+
+        <section id="page-products" class="page">
+          <div class="page-heading"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Products<span class="heading-period">.</span></h1><p>Manage your inventory, pricing and stock levels.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Add product</button></div>
+          <div class="toolbar glass-panel"><div class="search-box"><span>⌕</span><input id="productSearch" placeholder="Search products by name…"></div><select id="productCategoryFilter"><option value="">All categories</option></select><select id="stockFilter"><option value="">All stock levels</option><option value="low">Low stock only</option></select><button class="btn btn-quiet" id="clearProductFilters">Clear</button></div>
+          <div class="panel glass-panel"><div class="panel-heading"><div><h3>Product inventory</h3><p class="subtle" id="productCount">Your complete product catalogue</p></div><span class="panel-tag">Live inventory</span></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>In stock</th><th>Stock status</th><th>Actions</th></tr></thead><tbody id="productsBody"><tr><td colspan="6" class="empty-cell">Loading products…</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-categories" class="page">
+          <div class="page-heading"><div><span class="eyebrow">ORGANIZE YOUR CATALOGUE</span><h1>Categories<span class="heading-period">.</span></h1><p>Keep products organized and easy to find.</p></div><button class="btn btn-primary" id="addCategoryBtn">＋ Add category</button></div>
+          <div class="category-grid" id="categoriesGrid"><div class="panel glass-panel empty-state">Loading categories…</div></div>
+        </section>
+
+        <section id="page-sales" class="page">
+          <div class="page-heading"><div><span class="eyebrow">TRANSACTION HISTORY</span><h1>Sales<span class="heading-period">.</span></h1><p>Review completed transactions and customer purchases.</p></div><button class="btn btn-primary" data-go="billing">＋ Create sale</button></div>
+          <div class="toolbar glass-panel"><div class="search-box"><span>⌕</span><input id="salesSearch" placeholder="Search by customer or sale ID…"></div><button class="btn btn-quiet" id="clearSalesSearch">Clear</button></div>
+          <div class="panel glass-panel"><div class="panel-heading"><div><h3>All transactions</h3><p class="subtle" id="salesCount">Your sales history</p></div></div><div class="table-wrap"><table><thead><tr><th>Sale reference</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Actions</th></tr></thead><tbody id="salesBody"><tr><td colspan="6" class="empty-cell">Loading sales…</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-billing" class="page">
+          <div class="page-heading"><div><span class="eyebrow">CHECKOUT</span><h1>New bill<span class="heading-period">.</span></h1><p>Create a sale and update inventory in one step.</p></div></div>
+          <div class="billing-layout">
+            <div class="panel glass-panel bill-builder"><div class="panel-heading"><div><h3>Build your bill</h3><p class="subtle">Add products and quantities</p></div><span class="panel-tag">New transaction</span></div>
+              <label class="field-label">Customer name <span class="optional">Optional</span><input id="customerName" placeholder="Walk-in customer"></label>
+              <div class="bill-items-head"><span>PRODUCT</span><span>QUANTITY</span><span></span></div><div id="billItems" class="bill-items"></div>
+              <button class="btn btn-secondary add-bill-row" id="addBillRow">＋ Add another product</button>
+            </div>
+            <aside class="panel glass-panel bill-summary"><span class="eyebrow">ORDER SUMMARY</span><h3>Sale total</h3><div class="summary-row"><span>Unique products</span><b id="billUnique">0</b></div><div class="summary-row"><span>Total units</span><b id="billUnits">0</b></div><div class="summary-total"><span>Estimated total</span><strong id="billTotal">—</strong></div><p class="summary-note">Prices are taken from your product catalogue. The backend calculates the final sale total.</p><button class="btn btn-primary btn-full" id="completeSaleBtn">Complete sale <span>→</span></button></aside>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>SHOPKEEPER <i>·</i> STORE OPERATIONS</span><span>Built for a better-run business.</span></footer>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden"><div class="modal glass-panel" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">DETAILS</span><h3 id="modalTitle">Add item</h3></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Save changes</button></div></form></div></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
