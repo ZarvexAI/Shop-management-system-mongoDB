@@ -50,4 +50,4 @@ If your backend uses a different address, change `API_BASE` at the top of `app.j
 
 ## Design
 
-Dark premium interface with layered glass panels, restrained cyan/blue accents, soft ambient lighting, responsive layouts and subtle transitions. The glass effect is kept behind readable tables and forms so the interface remains practical for daily shop operations.
+Glass Spine v2: layered translucent surfaces with real backdrop blur and edge highlights, animated ambient light orbs, subtle grain/grid texture, cursor-follow glow on desktop, floating auth artwork, hover lift, animated page entrances, count-up dashboard metrics, animated chart bars, shimmer buttons, and responsive layouts. The glass effect is kept behind readable tables and forms so the interface remains practical for daily shop operations.

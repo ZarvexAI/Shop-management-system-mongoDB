@@ -91,10 +91,10 @@ function renderDashboard(){
   const lowCount=summaryValue(["low_stock_count","low_stock_products","low_stock"],low.length);
   const todaySales=summaryValue(["today_sales_count","today_sales","sales_today","total_sales_today"],"—");
   const revenue=summaryValue(["today_revenue","today_total","today_sales_revenue","revenue_today"],null);
-  $("#statProducts").textContent=totalProducts; $("#statValue").textContent=inv===null?"—":money(inv); $("#statLow").textContent=Array.isArray(lowCount)?lowCount.length:lowCount; $("#statSales").textContent=todaySales; $("#statRevenue").textContent=revenue===null?"—":money(revenue);
+  animateNumber($("#statProducts"),totalProducts); animateNumber($("#statValue"),inv===null?"—":money(inv)); animateNumber($("#statLow"),Array.isArray(lowCount)?lowCount.length:lowCount); $("#statSales").textContent=todaySales; animateNumber($("#statRevenue"),revenue===null?"—":money(revenue));
   const max=Math.max(1,...state.products.map(productStock));
   const bars=state.products.slice(0,9);
-  $("#stockChart").innerHTML=bars.length?bars.map(p=>{const stock=productStock(p),limit=Number(pick(p,["product_low_stock_limit","low_stock_limit"],5));return `<div class="stock-column" title="${esc(productName(p))}: ${stock}"><div class="stock-bar ${stock<=limit?"low":""}" style="height:${Math.max(5,stock/max*112)}px"></div><small>${esc(productName(p).slice(0,9))}</small></div>`}).join(""):`<div class="empty-state">Add products to see your stock overview.</div>`;
+  $("#stockChart").innerHTML=bars.length?bars.map(p=>{const stock=productStock(p),limit=Number(pick(p,["product_low_stock_limit","low_stock_limit"],5));return `<div class="stock-column" title="${esc(productName(p))}: ${stock}"><div class="stock-bar ${stock<=limit?"low":""}" style="height:${Math.max(5,stock/max*112)}px;animation-delay:${bars.indexOf(p)*65}ms"></div><small>${esc(productName(p).slice(0,9))}</small></div>`}).join(""):`<div class="empty-state">Add products to see your stock overview.</div>`;
   const lowItems=low.slice(0,5); $("#lowStockList").innerHTML=lowItems.length?lowItems.map(p=>`<div class="compact-row"><div class="compact-product"><span class="product-mini-icon">!</span><div><b>${esc(productName(p))}</b><small>${esc(categoryName(p))}</small></div></div><span class="stock-count">${productStock(p)} left</span></div>`).join(""):`<div class="empty-state">You're all caught up. No low-stock products.</div>`;
   $("#recentSalesBody").innerHTML=state.sales.slice(0,5).map(s=>`<tr><td><strong>${esc(String(idOf(s)).slice(-8)||"Sale")}</strong></td><td>${esc(saleCustomer(s))}</td><td>${Array.isArray(saleItems(s))?saleItems(s).length:0}</td><td><strong>${money(saleTotal(s))}</strong></td><td><span class="pill good">Completed</span></td></tr>`).join("")||`<tr><td colspan="5" class="empty-cell">No sales records yet.</td></tr>`;
 }
@@ -166,6 +166,33 @@ $("#completeSaleBtn").onclick=async()=>{
   try{await send("/Sales/create","POST",{customer_name:$("#customerName").value.trim()||null,items});notify("Sale completed and sent to the backend.");state.bill=[{product_id:"",quantity:1}];$("#customerName").value="";await Promise.all([loadProducts(),loadSales(),loadDashboard()]);navigate("sales");}catch(e){notify(e.message,"error");}
 };
 async function cancelSale(id){if(!confirm("Cancel this sale? Your backend should restore the sold stock."))return;try{await api(`/Sales/delete/${encodeURIComponent(id)}`,{method:"DELETE"});notify("Sale cancellation request completed.");await Promise.all([loadSales(),loadProducts(),loadDashboard()]);}catch(e){notify(e.message,"error");}}
+
+
+// Small motion details: cursor light, count-up values, and animated chart bars.
+(function motionEnhancements(){
+  const glow=document.getElementById("cursorGlow");
+  if(glow && window.matchMedia("(pointer:fine)").matches){
+    window.addEventListener("pointermove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";glow.style.opacity=".9";},{passive:true});
+    document.addEventListener("pointerleave",()=>glow.style.opacity="0");
+  }
+})();
+function animateNumber(el, targetText){
+  if(!el)return;
+  const raw=String(targetText);
+  const numeric=Number(raw.replace(/[^0-9.-]/g,""));
+  if(!Number.isFinite(numeric) || !raw.match(/[0-9]/)){el.textContent=raw;return;}
+  const prefix=raw.match(/^[^0-9-]*/)?.[0]||"";
+  const suffix=raw.match(/[^0-9.]*$/)?.[0]||"";
+  const decimals=(raw.split(".")[1]||"").replace(/[^0-9]/g,"").length;
+  const start=performance.now(),duration=850;
+  function tick(now){
+    const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);
+    const value=numeric*ease;
+    el.textContent=prefix+value.toLocaleString(undefined,{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
 
 (function init(){
   const saved=sessionStorage.getItem("shopkeeperOwner");
